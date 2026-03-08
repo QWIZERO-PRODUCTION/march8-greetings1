@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Марта - Поздравления</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        @keyframes float-petal {
+            0% { top: -50px; opacity: 1; filter: blur(0px); }
+            100% { top: 100vh; opacity: 0; filter: blur(1px); }
+        }
+        @keyframes sway-left {
+            0%, 100% { transform: translateX(0px) rotateZ(0deg); }
+            50% { transform: translateX(30px) rotateZ(15deg); }
+        }
+        @keyframes sway-right {
+            0%, 100% { transform: translateX(0px) rotateZ(0deg); }
+            50% { transform: translateX(-30px) rotateZ(-15deg); }
+        }
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+            50% { transform: translateY(-15px) scale(1.08) rotate(5deg); }
+        }
+        @keyframes bounce-smooth {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes fade-in-scale {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) skewX(-20deg); }
+            100% { transform: translateX(100%) skewX(-20deg); }
+        }
+
+        .petal {
+            position: fixed;
+            font-size: 2.5rem;
+            will-change: top, opacity, transform;
+            pointer-events: none;
+        }
+        .petal:nth-child(1) { animation: float-petal 16s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-left 4s ease-in-out infinite; left: 8%; animation-delay: 0s, 0s; }
+        .petal:nth-child(2) { animation: float-petal 18s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-right 5s ease-in-out infinite; left: 15%; animation-delay: 2s, 1s; }
+        .petal:nth-child(3) { animation: float-petal 20s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-left 4.5s ease-in-out infinite; left: 25%; animation-delay: 4s, 0.5s; }
+        .petal:nth-child(4) { animation: float-petal 17s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-right 5.5s ease-in-out infinite; left: 35%; animation-delay: 1s, 1.5s; }
+        .petal:nth-child(5) { animation: float-petal 19s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-left 4.2s ease-in-out infinite; left: 45%; animation-delay: 3s, 0.8s; }
+        .petal:nth-child(6) { animation: float-petal 21s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-right 4.8s ease-in-out infinite; left: 55%; animation-delay: 5s, 1.2s; }
+        .petal:nth-child(7) { animation: float-petal 18s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-left 5.2s ease-in-out infinite; left: 65%; animation-delay: 2s, 0.3s; }
+        .petal:nth-child(8) { animation: float-petal 20s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-right 4.5s ease-in-out infinite; left: 75%; animation-delay: 4s, 1.8s; }
+        .petal:nth-child(9) { animation: float-petal 17s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-left 5s ease-in-out infinite; left: 85%; animation-delay: 1.5s, 0.6s; }
+        .petal:nth-child(10) { animation: float-petal 19s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-right 4.3s ease-in-out infinite; left: 92%; animation-delay: 3.5s, 1.1s; }
+        .petal:nth-child(11) { animation: float-petal 21s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-left 5.5s ease-in-out infinite; left: 10%; animation-delay: 2.5s, 0.9s; }
+        .petal:nth-child(12) { animation: float-petal 18s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, sway-right 4.6s ease-in-out infinite; left: 50%; animation-delay: 4.5s, 1.4s; }
+
+        .emoji-float {
+            display: inline-block;
+            animation: bounce-smooth 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), gentle-float 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 12px rgba(236, 72, 153, 0.2));
+        }
+        .emoji-float:nth-child(2) { animation-delay: 0.2s, 1.5s; }
+        .emoji-float:nth-child(3) { animation-delay: 0.4s, 1s; }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #be185d 0%, #ec4899 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fade-in-scale 1s ease-out;
+        }
+
+        .greeting-text {
+            font-family: 'Lora', serif;
+            animation: fade-in-scale 0.8s ease-out;
+            letter-spacing: 0.5px;
+            line-height: 2;
+            font-size: 1.625rem;
+            font-weight: 500;
+            color: #3b3b3b;
+        }
+
+        .button-glow {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #be185d 0%, #ec4899 100%);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .button-glow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.5);
+        }
+
+        .button-glow:active {
+            transform: translateY(-2px);
+        }
+
+        .button-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 0.6s ease-in-out;
+        }
+
+        .button-glow:hover::before {
+            animation: shimmer 0.6s ease-in-out;
+        }
+
+        .blur-bg {
+            position: absolute;
+            border-radius: 50%;
+            mix-blend-mode: multiply;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .blur-1 {
+            width: 500px;
+            height: 500px;
+            top: -200px;
+            left: -100px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            animation: rotate-slow 20s linear infinite;
+        }
+
+        .blur-2 {
+            width: 500px;
+            height: 500px;
+            bottom: -200px;
+            right: -100px;
+            background: linear-gradient(135deg, #be185d, #9d174d);
+            animation: rotate-slow 25s linear reverse infinite;
+        }
+
+        .transition-fade {
+            transition: all 0.4s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; letter-spacing: -1px; }
+            .greeting-text { font-size: 1.1rem; line-height: 1.7; letter-spacing: 0.3px; }
+            .emoji-float { font-size: 4rem !important; }
+            .button-glow { padding: 1rem 2rem; font-size: 1rem; }
+            .blur-bg { width: 300px; height: 300px; }
+            .blur-1 { top: -150px; left: -150px; }
+            .blur-2 { bottom: -150px; right: -150px; }
+            .petal { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .title { font-size: 2rem; }
+            .greeting-text { font-size: 1rem; line-height: 1.6; }
+            .emoji-float { font-size: 3rem !important; }
+            .button-glow { padding: 0.75rem 1.5rem; font-size: 0.95rem; }
+            .petal { font-size: 1.5rem; }
+            .blur-bg { width: 200px; height: 200px; filter: blur(60px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100 overflow-hidden relative">
+        <div class="blur-bg blur-1"></div>
+        <div class="blur-bg blur-2"></div>
+
+        <div class="fixed inset-0 pointer-events-none">
+            <div class="petal">🌸</div>
+            <div class="petal">🌷</div>
+            <div class="petal">🌹</div>
+            <div class="petal">💐</div>
+            <div class="petal">🌺</div>
+            <div class="petal">🌼</div>
+            <div class="petal">✨</div>
+            <div class="petal">💖</div>
+            <div class="petal">🌸</div>
+            <div class="petal">🌷</div>
+            <div class="petal">🌹</div>
+            <div class="petal">💐</div>
+        </div>
+
+        <div class="relative z-10 min-h-screen flex items-center justify-center px-4 sm:px-6">
+            <div class="text-center max-w-3xl w-full">
+                <h1 class="title mb-4 sm:mb-6">8 Марта</h1>
+                <div class="h-1 w-16 sm:w-24 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto mb-8 sm:mb-12 rounded-full"></div>
+
+                <div id="greetingContainer" class="transition-fade">
+                    <p class="greeting-text mb-8 sm:mb-12" id="greetingText" style="min-height: 120px;"></p>
+                </div>
+
+                <button id="newBtn" class="button-glow px-8 sm:px-12 py-4 sm:py-5 text-white text-base sm:text-lg font-semibold rounded-full flex items-center justify-center gap-2 sm:gap-3 mx-auto transition-all duration-300 group active:scale-95">
+                    <span>✨</span>
+                    <span>Новое поздравление</span>
+                </button>
+
+                <div class="mt-12 sm:mt-20 flex justify-center gap-6 sm:gap-12 text-6xl sm:text-8xl">
+                    <span class="emoji-float">💐</span>
+                    <span class="emoji-float">✨</span>
+                    <span class="emoji-float">💝</span>
+                </div>
+
+                <p class="mt-12 sm:mt-16 text-gray-600 text-base sm:text-lg font-light">Каждый клик открывает новое волшебство ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const greetingText = document.getElementById('greetingText');
+        const greetingContainer = document.getElementById('greetingContainer');
+        const newBtn = document.getElementById('newBtn');
+
+        async function getGreeting() {
+            try {
+                const response = await fetch('/greeting');
+                const data = await response.json();
+                return data.greeting;
+            } catch (error) {
+                console.error('Error:', error);
+                return 'Желаю тебе счастья! 💖';
+            }
+        }
+
+        async function showNewGreeting() {
+            greetingContainer.style.opacity = '0';
+            greetingContainer.style.transform = 'scale(0.95)';
+            
+            setTimeout(async () => {
+                greetingText.textContent = await getGreeting();
+                greetingContainer.style.opacity = '1';
+                greetingContainer.style.transform = 'scale(1)';
+            }, 400);
+        }
+
+        // Initialize
+        (async () => {
+            greetingText.textContent = await getGreeting();
+        })();
+
+        newBtn.addEventListener('click', showNewGreeting);
+    </script>
+</body>
+</html>
